@@ -1,3 +1,4 @@
+
 name: Build CALED TV APK
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,10 +20,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Descomprimir proyecto
+      - name: Descomprimir proyecto CALED TV 4.1
         run: |
-          unzip -o CALED_TV_4_ACTUALIZADO.zip -d .
+          unzip -o CALED_TV_4_1_CORREGIDO.zip -d .
           test -f settings.gradle
+          test -f build.gradle
           test -f app/build.gradle
 
       - name: Locate Android SDK tools
