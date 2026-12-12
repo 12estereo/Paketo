@@ -1,5 +1,4 @@
-
-name: Build CALED TV APK
+name: Build CALED BROWSER PRO APK
 
 on:
   workflow_dispatch:
@@ -9,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,42 +18,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Descomprimir proyecto CALED TV 4.1
+      - name: Descomprimir proyecto
         run: |
-          unzip -o CALED_TV_4_1_CORREGIDO.zip -d .
+          unzip -o CALED_BROWSER_PRO_PRIVACIDAD.zip -d .
           test -f settings.gradle
           test -f build.gradle
           test -f app/build.gradle
-
-      - name: Locate Android SDK tools
-        run: |
-          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          SDKMANAGER="$(find "$SDK_ROOT" -type f -name sdkmanager 2>/dev/null | head -n 1)"
-          if [ -z "$SDKMANAGER" ]; then
-            echo "sdkmanager no está disponible en el runner"
-            exit 1
-          fi
-          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
-          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-
-      - name: Install Android packages
-        run: |
-          set +o pipefail
-          yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Verify and build
-        run: |
-          test -f app/src/main/AndroidManifest.xml
-          gradle --no-daemon assembleDebug
+      - name: Build APK
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CALED-TV-APK
+          name: CALED-BROWSER-PRO-APK
           path: app/build/outputs/apk/debug/app-debug.apk
